@@ -41,6 +41,7 @@ function SuspensaoForm({ matricula, nome, motivo, editar, onFechar, onSalvo }: S
     const [colabs, setColabs] = useState<Colab[]>([]);
     const [motivos, setMotivos] = useState<string[]>([]);
     const [form, setForm] = useState({
+        dataEmissao: editar?.dataEmissao.slice(0, 10) ?? dataAtualBrasil(),
         Nome: editar?.nome ?? nome ?? "",
         matricula: editar?.matricula ?? matricula ?? "",
         dias: editar ? String(editar.dias) : "",
@@ -101,6 +102,7 @@ function SuspensaoForm({ matricula, nome, motivo, editar, onFechar, onSalvo }: S
     const avisoDias = diasValido && intervalo !== null && intervalo !== diasNum;
 
     const validar = (): string | null => {
+        if (!form.dataEmissao)                  return "O campo Emissão é obrigatório.";
         if (!form.Nome.trim())                  return "O campo Colaborador é obrigatório.";
         if (!form.matricula.trim())             return "O campo Matrícula é obrigatório.";
         if (!diasValido)                        return "Informe a quantidade de dias (número inteiro, no mínimo 1).";
@@ -122,7 +124,7 @@ function SuspensaoForm({ matricula, nome, motivo, editar, onFechar, onSalvo }: S
 
         const complemento = form.complemento.trim() ? form.complemento : null;
         const payload: SuspensaoPayload = {
-            dataEmissao: editar?.dataEmissao.slice(0, 10) ?? dataAtualBrasil(),
+            dataEmissao: form.dataEmissao,
             matricula: form.matricula.trim(),
             nome: form.Nome.trim().toUpperCase(),
             dias: diasNum,
@@ -185,6 +187,18 @@ function SuspensaoForm({ matricula, nome, motivo, editar, onFechar, onSalvo }: S
 
             <div className="add-lista">
                 <div className="add-form-box">
+                    <div className="add-form-row">
+                        <label className="add-label">
+                            Emissão: <span className="campo-obrigatorio">*</span>
+                        </label>
+                        <input
+                            type="date"
+                            className="add-input add-input--data"
+                            value={form.dataEmissao}
+                            onChange={e => alterar({ dataEmissao: e.target.value })}
+                        />
+                    </div>
+
                     <div className="add-form-row">
                         <label className="add-label">
                             Colaborador: <span className="campo-obrigatorio">*</span>

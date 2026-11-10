@@ -2914,7 +2914,10 @@ select:focus {
 }
 
 /* Tabela de suspensões (8 colunas): motivo ocupa o restante */
+.adivert--susp thead th#data    { width: 96px; }
+.adivert--susp thead th#matricula { width: 112px; }
 .adivert--susp thead th#nome   { width: 21%; }
+.adivert--susp thead th#assinada { width: 112px; }
 .adivert--susp thead th#motivo { width: auto; }
 .adivert--susp thead th#dias    { width: 62px; }
 .adivert--susp thead th#inicio  { width: 92px; }
